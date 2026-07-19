@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shorful Alam — Statistician</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12161c;
+    --ink-soft: #1b212b;
+    --parchment: #f2ede4;
+    --parchment-dim: #cfc7b8;
+    --brass: #b08d57;
+    --brass-bright: #d4ab6e;
+    --line: rgba(242,237,228,0.14);
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--brass-bright); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: 3px; }
+
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Signature curve backdrop ---------- */
+  .curve-field {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .curve-field svg { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 1400px; max-width: none; opacity: 0.55; }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    position: relative;
+    padding: 110px 0 80px;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass-bright);
+    margin-bottom: 22px;
+    display: block;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--parchment);
+    position: relative;
+  }
+  .role {
+    margin-top: 20px;
+    font-size: 1.15rem;
+    color: var(--parchment-dim);
+    max-width: 46ch;
+    position: relative;
+  }
+  .role strong { color: var(--parchment); font-weight: 600; }
+
+  .contact-row {
+    margin-top: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--parchment-dim);
+    position: relative;
+  }
+  .contact-row a { color: var(--parchment-dim); }
+  .contact-row a:hover { color: var(--brass-bright); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  h2.title { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; margin-bottom: 6px; }
+
+  /* Focus statement */
+  .focus-statement p {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    line-height: 1.55;
+    font-weight: 400;
+    color: var(--parchment);
+  }
+  .focus-statement em { font-style: italic; color: var(--brass-bright); }
+
+  /* Publications */
+  .pub {
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    gap: 18px;
+  }
+  .pub:first-of-type { border-top: none; }
+  .pub-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--brass);
+    padding-top: 4px;
+  }
+  .pub h3 { font-family: var(--serif); font-weight: 500; font-size: 1.08rem; color: var(--parchment); margin-bottom: 6px; }
+  .pub .meta { font-size: 0.88rem; color: var(--parchment-dim); }
+  .pub .status {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--brass-bright);
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-top: 8px;
+  }
+  .status.outline { background: transparent; color: var(--brass-bright); border: 1px solid var(--brass); }
+
+  /* Two column grid for education / experience */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .entry { margin-bottom: 22px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry .when { font-family: var(--mono); font-size: 11.5px; color: var(--brass); margin-bottom: 4px; }
+  .entry h3 { font-family: var(--serif); font-size: 1.02rem; font-weight: 500; color: var(--parchment); }
+  .entry .where { font-size: 0.88rem; color: var(--parchment-dim); margin-top: 2px; }
+
+  /* Skills */
+  .skill-groups { display: flex; flex-direction: column; gap: 18px; }
+  .skill-row { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: baseline; }
+  @media (max-width: 640px) { .skill-row { grid-template-columns: 1fr; gap: 6px; } }
+  .skill-row .label { font-family: var(--mono); font-size: 12px; color: var(--brass); text-transform: uppercase; letter-spacing: 0.06em; }
+  .skill-row .items { color: var(--parchment-dim); font-size: 0.94rem; }
+  .skill-row .items b { color: var(--parchment); font-weight: 600; }
+
+  /* Footer */
+  footer {
+    padding: 50px 0 70px;
+    text-align: center;
+  }
+  footer .line { font-family: var(--mono); font-size: 12px; color: var(--parchment-dim); }
+  footer a.cta {
+    display: inline-block;
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--brass-bright);
+    border: 1px solid var(--brass);
+    padding: 10px 20px;
+    border-radius: 3px;
+  }
+  footer a.cta:hover { background: var(--brass); color: var(--ink); text-decoration: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="curve-field" aria-hidden="true">
+    <svg viewBox="0 0 1400 320" xmlns="http://www.w3.org/2000/svg">
+      <!-- wide flat prior -->
+      <path d="M 0 260 Q 350 60 700 260 T 1400 260" fill="none" stroke="#b08d57" stroke-opacity="0.28" stroke-width="1.5"/>
+      <!-- narrower posterior, shifted -->
+      <path d="M 250 300 Q 560 40 760 300 T 1150 300" fill="none" stroke="#d4ab6e" stroke-opacity="0.5" stroke-width="1.8"/>
+      <!-- sharpest posterior -->
+      <path d="M 480 310 Q 660 90 800 310 T 980 310" fill="none" stroke="#f2ede4" stroke-opacity="0.35" stroke-width="1.6"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow">Statistics &middot; Bayesian Methods &middot; Health &amp; Demographic Data</span>
+    <h1>Shorful Alam</h1>
+    <p class="role">Statistician working on <strong>Bayesian inference and empirical Bayes methods</strong>, with applied research in survival analysis, health, and demographic data — including national-scale mortality estimation from DHS survey data.</p>
+    <div class="contact-row">
+      <a href="mailto:shorfulalamakib@gmail.com">shorfulalamakib@gmail.com</a>
+      <span>Dhaka, Bangladesh</span>
+      <a href="#" id="linkedin-link">LinkedIn</a>
+      <a href="#" id="github-link">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="focus">
+  <div class="wrap focus-statement">
+    <p>My work asks how we estimate <em>what we can't directly observe</em> — adult mortality in places with sparse vital registration, health outcomes across unevenly surveyed populations — by combining classical Bayesian tools with the structure the data itself provides.</p>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <div class="section-label">Research &amp; Publications</div>
+
+    <div class="pub">
+      <div class="pub-tag">01</div>
+      <div>
+        <h3>Network-Adjusted Empirical Bayes Estimation of Age-Specific Adult Mortality from DHS Sibling Survival Histories: Evidence from Nigeria</h3>
+        <div class="meta">Shorful Alam (First &amp; Corresponding Author)</div>
+        <span class="status outline">Manuscript in preparation / submission</span>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-tag">02</div>
+      <div>
+        <h3>Decomposing Urban–Rural Inequalities in the Utilization of Maternal Health Care Services in Bangladesh</h3>
+        <div class="meta">A.T.M. Shariful Alam, Shorful Alam, Kashfia Mobasshira, Mohammad Nayeem Hasan, Muhammad Abdul Baker Chowdhury, Md Jamal Uddin</div>
+        <span class="status">Published — Heliyon</span>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-tag">03</div>
+      <div>
+        <h3>Health Literacy and Associated Factors among University Students in Bangladesh</h3>
+        <div class="meta">Abdul Mazed*, Shorful Alam*, Rahmat Ali, Md Jamal Uddin &nbsp;(*co-first authorship)</div>
+        <span class="status">Forthcoming — BMC Public Health</span>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-tag">04</div>
+      <div>
+        <h3>Health Literacy Level Among University Students: A Systematic Review</h3>
+        <div class="meta">Abdul Mazed*, Shorful Alam*, Rahmat Ali, Nasar U Ahmed, Md Jamal Uddin &nbsp;(*co-first authorship)</div>
+        <span class="status outline">Under review</span>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-tag">05</div>
+      <div>
+        <h3>Examining the Prevalence and Determinants of Treatment-Seeking for ARI, Fever, and Diarrhea in Children Under Five in Bangladesh: A Pooled Analysis of DHS Data (2011–2022)</h3>
+        <div class="meta">Md. Sabbir Ahmed Mayen, Abdul Mazed, Alamgir Chowdhury, Shorful Alam, Abdul Baker Chowdhury, Jamal Uddin</div>
+        <span class="status outline">Under review</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap grid-2">
+    <div>
+      <div class="section-label">Education</div>
+      <div class="entry">
+        <div class="when">2023 – 2024</div>
+        <h3>M.Sc. in Statistics</h3>
+        <div class="where">Shahjalal University of Science and Technology, Sylhet</div>
+      </div>
+      <div class="entry">
+        <div class="when">2018 – 2023</div>
+        <h3>B.Sc. in Statistics</h3>
+        <div class="where">Shahjalal University of Science and Technology, Sylhet</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Experience</div>
+      <div class="entry">
+        <div class="when">2022 – 2023</div>
+        <h3>Research Assistant</h3>
+        <div class="where">Health Literacy Project, SUST Research Center — Supervisor: Dr. Md Jamal Uddin</div>
+      </div>
+      <div class="entry">
+        <div class="when">2022 – Present</div>
+        <h3>Research Group Member</h3>
+        <div class="where">BEpPh Research Team — applied biostatistics &amp; epidemiology</div>
+      </div>
+      <div class="entry">
+        <div class="when">2025 – Present</div>
+        <h3>Assistant Teacher</h3>
+        <div class="where">Government Primary School, Ministry of Primary and Mass Education, Bangladesh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label">Methods &amp; Tools</div>
+    <div class="skill-groups">
+      <div class="skill-row">
+        <div class="label">Bayesian</div>
+        <div class="items"><b>Bayesian inference</b>, <b>Empirical Bayes</b>, hierarchical modeling, survival analysis, time series analysis</div>
+      </div>
+      <div class="skill-row">
+        <div class="label">Languages</div>
+        <div class="items"><b>R</b> (dplyr, tidyr, ggplot2, caret), <b>Python</b> (NumPy, Pandas, scikit-learn), SQL, Stata, SPSS</div>
+      </div>
+      <div class="skill-row">
+        <div class="label">Statistical ML</div>
+        <div class="items">Regression, ensemble methods (Random Forest, XGBoost), clustering, PCA, hypothesis testing</div>
+      </div>
+      <div class="skill-row">
+        <div class="label">Data</div>
+        <div class="items">DHS survey data, survey design &amp; weighting, LaTeX, Power BI, Tableau, GitHub</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="line">Open to PhD research opportunities in Bayesian statistics, biostatistics, and demographic/health data science.</p>
+    <a class="cta" href="mailto:shorfulalamakib@gmail.com">Get in touch →</a>
+  </div>
+</footer>
+
+</body>
+</html>
